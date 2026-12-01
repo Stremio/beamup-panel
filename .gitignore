@@ -2,6 +2,9 @@
 bun.lockb
 sessions/*
 
+# CRA production build output
+/build
+
 #custom news
 public/news*
 
