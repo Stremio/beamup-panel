@@ -1,5 +1,5 @@
 import React from 'react';
-import { Project, UserProfile, DropdownMenu, useApi } from '../../common';
+import { Project, UserProfile, DropdownMenu, useApi, usePolicyAvailable } from '../../common';
 import { useSortingArray, useSortedProjects } from './hooks';
 import { LoadingProjects } from './loadingStates';
 import styles from './styles.module.scss';
@@ -10,6 +10,7 @@ export default function Home() {
 	const { projects, lastServerUsage } = useApi();
 
 	const [data, setData] = React.useState({ pageName: 'Projects' });
+	const hasPolicy = usePolicyAvailable();
 
 	// --> Sorting
 	const SortingOptions = useSortingArray();
@@ -33,6 +34,7 @@ export default function Home() {
 				<a href="#" onClick={handleClick.bind(this, 'Projects')} className={data.pageName === 'Projects' ? styles.boldLink : styles.normalLink}>Projects</a>
 				<a href="#" onClick={handleClick.bind(this, 'Servers')} className={data.pageName === 'Servers' ? styles.boldLink : styles.normalLink}>Servers</a>
 				<a href={'/news.html'} target={'_blank'} className={styles.normalLink}>News</a>
+				{hasPolicy && <a href={'/policy'} target={'_blank'} rel="noopener noreferrer" className={styles.normalLink}>Policy</a>}
 			</div>
 			<div className={data.pageName === 'Servers' ? styles.shownTab : styles.hiddenTab}>
 				<div class={styles.serverStatusTitle}>

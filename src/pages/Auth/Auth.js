@@ -2,9 +2,11 @@ import { useState, useEffect } from 'react';
 import styles from './styles.module.scss';
 import GithubIcon from 'mdi-react/GithubIcon';
 import { BeamUpLogo } from '../../assets';
+import { usePolicyAvailable } from '../../common';
 
 export default function Auth() {
 	const [data, setData] = useState({ errMessage: '', isLoading: false });
+	const hasPolicy = usePolicyAvailable();
 
 	useEffect(() => {
 		const searchParams = new URLSearchParams(window.location.search);
@@ -36,7 +38,7 @@ export default function Auth() {
 						</div>
 					)
 				}
-				<span className={styles.footerContact}>Contact: <a href="mailto:webmaster@baby-beamup.club">webmaster@baby-beamup.club</a></span>
+				<span className={styles.footerContact}>Contact: <a href="mailto:webmaster@baby-beamup.club">webmaster@baby-beamup.club</a>{hasPolicy && <> · <a href="/policy" target="_blank" rel="noopener noreferrer">Usage policy</a></>}</span>
 			</div>
 		</section>
 	);

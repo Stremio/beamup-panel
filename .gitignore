@@ -2,8 +2,15 @@
 bun.lockb
 sessions/*
 
+# CRA production build output
+/build
+
 #custom news
 public/news*
+
+# usage/abuse policy (deployment-specific, see POLICY_FILE)
+/policy.html
+/policy.txt
 
 # Logs
 logs
