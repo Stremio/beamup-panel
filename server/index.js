@@ -307,6 +307,14 @@ function auth(req, res) {
         });
 }
 
+// Usage/abuse policy. Content lives outside git; path set via POLICY_FILE.
+// Content-Type follows the file extension (.html -> text/html, .txt -> text/plain).
+app.get('/policy', (req, res) => {
+    res.sendFile(config.policy_file, (err) => {
+        if (err && !res.headersSent) res.status(404).type('text').send('Policy not available');
+    });
+});
+
 if (process.env.NODE_ENV === 'production') {
     const path = require('path');
     const static_path = path.resolve(path.join(__dirname, '..', 'build'));
